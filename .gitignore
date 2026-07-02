@@ -1,0 +1,30 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# dbt
+dbt/uber_data_platform/target/
+dbt/uber_data_platform/logs/
+dbt/uber_data_platform/dbt_packages/
+
+# Airflow
+airflow/logs/
+airflow/config/
+airflow/*.pid
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+
+# Misc
+*.log
