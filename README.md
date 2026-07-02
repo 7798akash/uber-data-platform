@@ -231,3 +231,93 @@ The final Gold Layer contains:
 - fact_trips
 
 These tables are optimized for reporting and analytical workloads.
+
+---
+
+# 📸 Project Screenshots
+
+## Airflow
+
+- Bronze → Silver DAG
+- Silver → Gold DAG
+- Gold Data Quality DAG
+- Master Pipeline DAG
+
+## Databricks
+
+- Bronze Schema
+- Silver Schema
+- Gold Schema
+
+---
+
+# 🚀 How to Run the Project
+
+## 1. Clone Repository
+
+```bash
+git clone https://github.com/7798akash/uber-data-platform.git
+```
+
+## 2. Start Airflow
+
+```bash
+cd airflow
+docker compose up -d
+```
+
+## 3. Verify dbt Connection
+
+```bash
+dbt debug
+```
+
+## 4. Execute Pipeline
+
+Run the Airflow DAGs in the following order:
+
+1. Bronze → Silver
+2. Silver → Gold
+3. Gold Data Quality
+
+Or simply run:
+
+- Master Pipeline DAG
+
+---
+
+# 💼 Key Features
+
+- End-to-End Data Engineering Pipeline
+- Medallion Architecture (Bronze, Silver, Gold)
+- Apache Airflow Orchestration
+- dbt Transformations
+- PySpark Data Processing
+- Delta Lake Storage
+- Databricks Unity Catalog
+- Dockerized Airflow Environment
+- Data Quality Validation using dbt Tests
+- GitHub Version Control
+
+---
+
+# 🔮 Future Enhancements
+
+- Email Notifications
+- Slack Alerts
+- CI/CD Pipeline using GitHub Actions
+- Incremental dbt Models
+- Data Freshness Monitoring
+- Power BI Dashboard Integration
+
+---
+
+# 👨‍💻 Author
+
+**Akash Rajpoot**
+
+**Data Engineer | PySpark | SQL | Azure | Databricks | Apache Airflow | dbt**
+
+---
+
+⭐ If you found this project useful, consider giving it a star on GitHub.
