@@ -147,3 +147,87 @@ Contains:
 Optimized for reporting and analytics.
 
 ---
+# 🔄 End-to-End Pipeline Flow
+
+```text
+Source CSV Files
+        │
+        ▼
+Databricks (PySpark)
+        │
+        ▼
+Bronze Layer (Delta Tables)
+        │
+        ▼
+Airflow DAG-1
+Bronze → Silver
+        │
+        ▼
+Silver Layer (dbt Staging Models)
+        │
+        ▼
+Airflow DAG-2
+Silver → Gold
+        │
+        ▼
+Gold Layer
+(Dimensions + Fact Tables)
+        │
+        ▼
+Airflow DAG-3
+Data Quality Validation (dbt test)
+        │
+        ▼
+Master Pipeline DAG
+```
+
+---
+
+# 🌪️ Airflow DAGs
+
+The project is orchestrated using Apache Airflow running inside Docker.
+
+| DAG | Description |
+|------|-------------|
+| bronze_to_silver | Executes dbt staging models to transform Bronze data into Silver |
+| silver_to_gold | Executes dbt dimension and fact models to populate Gold Layer |
+| gold_data_quality | Executes dbt tests to validate transformed datasets |
+| master_pipeline | Orchestrates the complete end-to-end pipeline |
+
+---
+
+# ✅ Data Quality Checks
+
+The project validates transformed datasets using dbt tests.
+
+Implemented validations include:
+
+- Schema Validation
+- Source Validation
+- Not Null Checks
+- Relationship Tests
+- Accepted Values
+- Primary Key Validation
+
+This ensures that only trusted and high-quality data reaches the Gold Layer.
+
+---
+
+# 📊 Final Data Model
+
+The final Gold Layer contains:
+
+### Dimension Tables
+
+- dim_city
+- dim_vehicle_types
+- dim_vehicle_makes
+- dim_payment_methods
+- dim_ride_status
+- dim_cancellation_reasons
+
+### Fact Table
+
+- fact_trips
+
+These tables are optimized for reporting and analytical workloads.
